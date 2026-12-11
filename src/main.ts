@@ -114,7 +114,7 @@ function showResult(result: Review, origin: 'sample' | 'rules' | 'ai' | 'rules-f
   family.hidden = false;
   familyLink.hidden = !addNote;
   const origins = {
-    sample: 'This AI note was prepared in advance for the fictional example.',
+    sample: 'This AI note was prepared in advance for the example.',
     rules: 'This note was drafted using the phrase check.',
     ai: 'A draft written by AI on this device. Read it before you copy.',
     'rules-fallback': 'A note drafted from the signs. An AI draft was unavailable.',

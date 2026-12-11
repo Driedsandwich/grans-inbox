@@ -8,7 +8,7 @@ import { mergeSignals, validateNote } from '../src/ai/prompts.mjs';
 import { EXAMPLE } from '../src/core/example.mjs';
 import { formatCard, MAX_LENGTH, reviewMessage } from '../src/core/signals.mjs';
 
-test('the fictional example marks all four types in source text', () => {
+test('the example marks all four types in source text', () => {
   const { signals } = reviewMessage(EXAMPLE);
   assert.deepEqual(signals.map(({ kind, quote }) => [kind, quote]), [
     ['hurry', 'It has to be tonight'],
@@ -54,7 +54,7 @@ test('a family note uses only the observed sign labels and a card includes exact
   assert.match(result.familyNote, /being asked to send money/);
   assert.doesNotMatch(result.familyNote, /keep it quiet|hurry|skip checking/);
   const card = formatCard(result, true);
-  assert.match(card, /Fictional example/);
+  assert.match(card, /Sample message/);
   assert.ok(card.includes('Money request — “send $42”'));
   assert.match(card, /Let someone you trust read it before you send money/);
 });

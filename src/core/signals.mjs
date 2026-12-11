@@ -94,7 +94,7 @@ export function makeFamilyNote(signals) {
 
 /** @param {Review} review @param {boolean} fictional */
 export function formatCard({ familyNote, signals }, fictional) {
-  const title = fictional ? 'Gran’s Inbox | Fictional example' : 'Gran’s Inbox | A second look';
+  const title = fictional ? 'Gran’s Inbox | Sample message' : 'Gran’s Inbox | A second look';
   const annotations = signals.map(({ kind, quote }) => {
     const label = SIGNALS.find((item) => item.kind === kind)?.label ?? kind;
     return `• ${label} — “${quote}”`;

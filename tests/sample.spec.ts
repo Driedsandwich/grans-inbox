@@ -7,7 +7,7 @@ test.beforeEach(async ({ context }) => {
 
 const fixture = JSON.parse(readFileSync(new URL('../src/core/sample-result.json', import.meta.url), 'utf8'));
 
-test('first view to fictional example, annotated copy and clear without a network request', async ({ page, context }) => {
+test('first view to the sample message, annotated copy and clear without a network request', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   const requests: string[] = [];
   const pageErrors: string[] = [];
@@ -29,12 +29,12 @@ test('first view to fictional example, annotated copy and clear without a networ
 
   const initialRequests = requests.length;
   const input = page.getByRole('textbox', { name: 'Message text', exact: true });
-  const example = page.getByRole('button', { name: 'Try a fictional example' });
-  await expect(example).toHaveAccessibleDescription('Shows a made-up message and 4 signs.');
+  const example = page.getByRole('button', { name: 'Try an example' });
+  await expect(example).toHaveAccessibleDescription('Shows a sample message and 4 signs.');
   await example.click();
   await expect(input).toHaveValue(EXAMPLE);
-  await expect(input).toHaveAccessibleDescription(/Fictional example.*Closing this page clears the message and results/);
-  await expect(page.getByText('Fictional example', { exact: true })).toBeVisible();
+  await expect(input).toHaveAccessibleDescription(/Sample message.*Closing this page clears the message and results/);
+  await expect(page.getByText('Sample message', { exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Signs to look at' })).toBeFocused();
   await expect(page.getByText('4 signs found below.', { exact: true })).toBeInViewport();
   await expect(page.locator('.finding.found blockquote')).toHaveText([
@@ -56,7 +56,7 @@ test('first view to fictional example, annotated copy and clear without a networ
   await expect(page.getByText('Copied. Paste it into a message to someone you trust.')).toBeVisible();
   const clipboard = await page.evaluate(() => navigator.clipboard.readText());
   expect(clipboard).toBe(previewText);
-  expect(clipboard).toContain('Fictional example');
+  expect(clipboard).toContain('Sample message');
   expect(clipboard).toContain('Avoids a check — “don’t call to check”');
   expect(clipboard).toContain(fixture.familyNote);
 
@@ -96,7 +96,7 @@ test('a small touch viewport fits the page and reveals the sample findings', asy
   const page = await context.newPage();
   try {
     await page.goto('./');
-    const button = page.getByRole('button', { name: 'Try a fictional example' });
+    const button = page.getByRole('button', { name: 'Try an example' });
     await expect(button).toBeInViewport();
     await button.tap();
     await expect(page.getByRole('heading', { name: 'Signs to look at' })).toBeInViewport();
