@@ -40,6 +40,8 @@ npm run test:e2e
 npm run preview
 ```
 
+`npm run build` type-checks the TypeScript (`tsc --noEmit`) before Vite builds the site. The Playwright suite also checks a small touch-screen viewport.
+
 Use Node.js 24 LTS. The ready-to-serve files are under `dist/`. Relative asset paths let the same build run at a site root or at a GitHub Pages repository path such as `/<repo>/`. When the repository is ready, set **Settings → Pages → Source → GitHub Actions**, then manually run **Deploy Gran’s Inbox** in the Actions tab. The workflow builds and publishes only `dist/`. The Pages job reports the URL. [GitHub Pages workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
 
 ## Local tools for agents
