@@ -1,0 +1,8 @@
+# Gran’s Inbox
+
+> A static, on-device reading aid for older women and their families. It marks wording that may put pressure on a reader, with quotes and a family note. It cannot determine whether a message is a scam.
+
+- [Agent tool manifest](./agent.json): Local CLI and MCP stdio commands, input schema, output schema, and data handling.
+- [Web app](./): A fictional example requires no account, download, or GPU. Personal text stays in the browser unless the user chooses to copy it.
+
+Use the deterministic command from a local source checkout. Run `node tools/check.mjs` with plain UTF-8 English text on standard input. For MCP, run `node tools/mcp.mjs` over stdio and call `check_message` with `{"message":"..."}`. Both use the same phrase-rule module as the web app. One quote per signal type, with zero-based UTF-16 offsets. The AI in the browser is optional and has no network API endpoint.
