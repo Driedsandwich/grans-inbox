@@ -95,6 +95,6 @@ export function validateNote(response) {
   if (text.length < 30 || text.length > 420 || /[\d<>\r\n]|https?:|\bwww\.|\b(?:scam|guaranteed|safe)\b/i.test(text)) {
     return null;
   }
-  const startsWithRequest = /^Could you read this message with me\? (?:It asks me to [^.!?]+\.|I want a second opinion\.)$/i;
-  return startsWithRequest.test(text) ? text : null;
+  const requestNote = /^Could you read this message with me\?(?:(?: It asks me to [^.!?]+\.)+| I want a second opinion\.)$/i;
+  return requestNote.test(text) ? text : null;
 }

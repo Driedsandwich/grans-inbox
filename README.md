@@ -6,16 +6,16 @@ Gran’s Inbox helps older women take a second look at a message that pressures 
 
 ## Try it in 30 seconds
 
-1. Open the page and press **Try a fictional example**. Sample mode works on a device without WebGPU and needs no model download.
-2. Read the four labeled cards with quotes from the message. The notice asks you to get another person’s eyes on the message before sending money.
-3. Read **A note for your family**, then choose **Copy annotated note** to copy the note with its quotes. **Clear message** removes the message and note from the page.
+1. Press **Try a fictional example** to fill in a clearly labeled, made-up message and see four signs. To try your own message right away, paste it in and press **Check message**. Sample mode checks for common phrases and needs no model download.
+2. The page moves to **Signs to look at**, where the summary tells you how many signs were found. Read the quotes in the cards, then use **See family note** to see what you can share.
+3. **Text to copy** shows the complete title, note, marked quotes, and reminder. **Copy annotated note** puts that exact text on your clipboard. You decide where to paste it.
 
 ## On-device AI
 
 - **Model choice** — WebLLM 0.2.89 lists `Qwen3-0.6B-q4f16_1-MLC` at 1,403.34 MB of estimated VRAM for its default 4K context. We chose this instruction-following 0.6B checkpoint to fit near 1.5 GB and passed on `Qwen3-1.7B-q4f16_1-MLC` at roughly 2.0 GB and the 0.6B q4f32 variant at roughly 1.9 GB. [WebLLM model list](https://webllm.mlc.ai/models/)
-- **Try live AI** — Open the app in a WebGPU browser with `shader-f16` support, click **Enable local AI**, and wait for **Local AI ready**. The download is about 335 MB of weight shards plus runtime files and tokenizer assets. The browser caches model assets when available. Paste English text and press **Check message**. A fictional input to try is “Could you send $85 for the rehearsal? Only the two of us need know.”
-- **What the model does** — The shared phrase rules match explicit phrases. When a category is still unmarked, the model can suggest a quote. The app accepts a short exact substring for a known category and keeps preexisting rule matches. The model drafts a family note from the observed categories. That drafting prompt contains only the category descriptions. The app checks the draft format and shows a rule-based note when a draft is unavailable.
-- **Sample mode** — While AI downloads, and on devices without usable WebGPU, personal text can be checked with phrase rules. The one-tap fictional example displays rule citations and a saved CPU-generated note. It uses the same original Qwen3-0.6B checkpoint as the browser, with different quantizations. The example remains available after the model loads.
+- **Try live AI** — Press **Enable local AI** to let AI look for more signs on your device. This option needs a WebGPU browser with `shader-f16` support. The first download is about 335 MB for the model, plus runtime files and tokenizer assets. The browser caches model assets when available. Once **Local AI ready** appears, paste English text and press **Check message**. A fictional input to try is “Could you send $85 for the rehearsal? Only the two of us need know.”
+- **What the model does** — The shared phrase rules match explicit phrases. When a category is still unmarked, the model can suggest a quote. The app accepts a short exact substring for a known category and keeps preexisting rule matches. The model drafts a family note from the observed categories. That drafting prompt contains only the category descriptions. The app checks the draft format, accepts multiple sentences that start with “It asks me to”, and shows a rule-based note when a draft is unavailable.
+- **Sample mode** — Check your own text with phrase rules while AI downloads or on devices without usable WebGPU. The fictional example displays rule citations and a note prepared in advance using the CPU. It uses the same original Qwen3-0.6B checkpoint as the browser, with different quantizations. The example remains available after the model loads.
 
 ### Reproduce the saved note
 
@@ -55,7 +55,7 @@ For a local MCP client, start `node tools/mcp.mjs` using stdio from the source c
 ## Privacy and limits
 
 - Free to use. No account, analytics, advertising, external fonts, API keys, runtime backend, or automatic reports.
-- The page keeps message text and results in memory. AI inference stays in the browser. Network traffic from the page is for static files and the optional model artifacts. **Clear message** clears the page’s text. Your clipboard is controlled by your device, and sending a copied note is your choice.
+- Your message and results stay on your device. Closing or reloading the page, or pressing **Clear message**, clears them from the page. AI inference runs in the browser. Network traffic is for static files and the optional model assets. **Copy annotated note** writes the displayed preview to your clipboard only. The app keeps no saved copy. Your device controls how long the clipboard keeps the text.
 - The tool marks possible signs. Ordinary messages can contain those signs, and pressure can also be present when the tool finds none. Read the full message with someone you trust before sending money. The tool cannot verify the sender or guarantee scam detection or safety. It provides no diagnosis or legal advice.
 - The tool is designed for English and messages up to 1,800 UTF-16 code units. All examples are original and fictional. The app’s effects on decision-making and accessibility for the intended audience have yet to be tested with users.
 

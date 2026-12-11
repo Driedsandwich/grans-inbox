@@ -75,10 +75,16 @@ test('AI cannot add invented quotes or replace existing rule citations', () => {
 });
 
 test('a family note draft with a URL, amount or unsupported guarantee is rejected', () => {
-  for (const flagged of ['Please go to https://example.invalid before we talk.', 'It is safe for sure, can you take a look?', 'Can you send $13 before the meeting?']) {
-    assert.equal(validateNote({ note: flagged }), null);
+  for (const flagged of ['visit https://example.invalid', 'visit www.example.invalid', 'send $13', 'say it is safe', 'say it is a scam', 'say it is guaranteed']) {
+    assert.equal(validateNote({ note: `Could you read this message with me? It asks me to hurry. It asks me to ${flagged}.` }), null);
   }
   assert.equal(validateNote({ note: 'Could you read this message with me? I want a second opinion.' }), 'Could you read this message with me? I want a second opinion.');
+});
+
+test('the family note validator accepts the GPU example with two request sentences', () => {
+  const note = 'Could you read this message with me? It asks me to decide quickly and keep the request between us. It asks me to send money and keep the request private.';
+  assert.equal(validateNote({ note }), note);
+  assert.equal(validateNote({ note: 'Could you read this message with me? It asks me to hurry. Send money now.' }), null);
 });
 
 test('the checked-in sample fixture is pinned to the official CPU checkpoint', async () => {

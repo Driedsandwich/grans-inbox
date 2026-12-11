@@ -29,20 +29,33 @@ test('first view to fictional example, annotated copy and clear without a networ
 
   const initialRequests = requests.length;
   const input = page.getByRole('textbox', { name: 'Message text', exact: true });
-  await page.getByRole('button', { name: 'Try a fictional example' }).click();
+  const example = page.getByRole('button', { name: 'Try a fictional example' });
+  await expect(example).toHaveAccessibleDescription('Shows a made-up message and 4 signs.');
+  await example.click();
   await expect(input).toHaveValue(EXAMPLE);
+  await expect(input).toHaveAccessibleDescription(/Fictional example.*Closing this page clears the message and results/);
   await expect(page.getByText('Fictional example', { exact: true })).toBeVisible();
-  await expect(page.getByText('4 signs', { exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Signs to look at' })).toBeFocused();
+  await expect(page.getByText('4 signs found below.', { exact: true })).toBeInViewport();
   await expect(page.locator('.finding.found blockquote')).toHaveText([
     '“It has to be tonight”', '“Keep this between us for now”', '“send $85”', '“don’t call to check”',
   ]);
-  await expect(page.getByText(fixture.familyNote, { exact: true })).toBeVisible();
+  const preview = page.getByRole('textbox', { name: 'Text to copy' });
+  await expect(preview).toBeVisible();
+  const previewText = await preview.inputValue();
+  expect(previewText).toContain(fixture.familyNote);
+  expect(previewText).not.toContain(EXAMPLE);
   await expect(page.getByText('These signs cannot tell you if a message is a scam.', { exact: false })).toBeVisible();
   if (process.env.CAPTURE_SCREENS === '1') await page.screenshot({ path: 'screens/02-example-desktop.png', fullPage: true });
 
-  await page.getByRole('button', { name: 'Copy annotated note' }).click();
+  await page.getByRole('link', { name: 'See family note' }).click();
+  await expect(page.getByRole('heading', { name: 'A note for your family' })).toBeInViewport();
+  const copy = page.getByRole('button', { name: 'Copy annotated note' });
+  await expect(copy).toHaveAccessibleDescription('Copies the preview to your clipboard only. The app keeps no saved copy.');
+  await copy.click();
   await expect(page.getByText('Copied. Paste it into a message to someone you trust.')).toBeVisible();
   const clipboard = await page.evaluate(() => navigator.clipboard.readText());
+  expect(clipboard).toBe(previewText);
   expect(clipboard).toContain('Fictional example');
   expect(clipboard).toContain('Avoids a check — “don’t call to check”');
   expect(clipboard).toContain(fixture.familyNote);
@@ -62,15 +75,16 @@ test('personal text uses phrase rules, renders as text and invalidates a stale r
   await page.goto('./');
   const input = page.getByRole('textbox', { name: 'Message text', exact: true });
   await input.fill('Could you send $46 for the lanterns?');
-  await page.getByRole('button', { name: 'Check message' }).click();
-  await expect(page.getByText('1 sign', { exact: true })).toBeVisible();
+  const check = page.getByRole('button', { name: 'Check message' });
+  await expect(check).toHaveAccessibleDescription(/You can check your own message now. Sample mode looks for common phrases/);
+  await check.click();
+  await expect(page.getByText('1 sign found below.', { exact: true })).toBeVisible();
   await expect(page.getByText('“send $46”', { exact: true })).toBeVisible();
-  await expect(page.getByText('A note drafted from the phrase rules.')).toBeVisible();
+  await expect(page.getByText('This note was drafted using the phrase check.')).toBeVisible();
   await input.fill('<strong>Could we meet in the garden?</strong>');
   await expect(page.getByRole('heading', { name: 'A note for your family' })).toBeHidden();
   await page.getByRole('button', { name: 'Check message' }).click();
-  await expect(page.getByText('0 signs', { exact: true })).toBeVisible();
-  await expect(page.getByText('No signs were found in this check.', { exact: false })).toBeVisible();
+  await expect(page.getByText('0 signs found. Ask for a second look if you’re unsure.', { exact: true })).toBeVisible();
   await expect(page.locator('strong')).toHaveCount(0);
   await page.reload();
   await expect(input).toBeEmpty();
@@ -86,13 +100,40 @@ test('a small touch viewport fits the page and reveals the sample findings', asy
     await expect(button).toBeInViewport();
     await button.tap();
     await expect(page.getByRole('heading', { name: 'Signs to look at' })).toBeInViewport();
-    await expect(page.getByText('4 signs', { exact: true })).toBeVisible();
+    await expect(page.getByText('4 signs found below.', { exact: true })).toBeInViewport();
+    expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+    const preview = page.getByRole('textbox', { name: 'Text to copy' });
+    await expect(preview).toBeVisible();
+    expect(await preview.evaluate((field) => field.scrollHeight - field.clientHeight)).toBeLessThanOrEqual(1);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
       await page.evaluate(() => window.innerWidth),
     );
     if (process.env.CAPTURE_SCREENS === '1') await page.screenshot({ path: 'screens/03-example-mobile.png', fullPage: true });
     await page.getByRole('button', { name: 'Clear message' }).tap();
     await expect(page.getByRole('textbox', { name: 'Message text', exact: true })).toBeEmpty();
+  } finally {
+    await context.close();
+  }
+});
+
+test('the AI button explains the first download and an unsupported device can still check a message', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ baseURL });
+  await context.addInitScript(() => {
+    Object.defineProperty(navigator, 'gpu', { value: { requestAdapter: async () => null } });
+  });
+  const page = await context.newPage();
+  try {
+    await page.goto('./');
+    const enable = page.getByRole('button', { name: 'Enable local AI' });
+    const download = page.getByText('The first download is about 335 MB', { exact: false });
+    await expect(download).toBeVisible();
+    await expect(enable).toHaveAccessibleDescription(/about 335 MB for the model, plus other files/);
+    await enable.click();
+    await expect(page.getByText('Sample mode · AI unavailable')).toBeVisible();
+    await expect(download).toBeHidden();
+    await page.getByRole('textbox', { name: 'Message text', exact: true }).fill('Please send $85.');
+    await page.getByRole('button', { name: 'Check message' }).click();
+    await expect(page.getByText('1 sign found below.', { exact: true })).toBeVisible();
   } finally {
     await context.close();
   }

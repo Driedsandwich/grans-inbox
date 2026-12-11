@@ -19,7 +19,8 @@
         <a class="brand" href="./"><span class="brand-icon" aria-hidden="true"><span class="envelope"></span></span>Gran’s Inbox</a>
         <div class="mode-tools">
           <span id="mode" class="mode" role="status">Sample mode</span>
-          <button id="enable-ai" class="button button-small" type="button" hidden>Enable local AI</button>
+          <button id="enable-ai" class="button button-small" type="button" aria-describedby="ai-download" hidden>Enable local AI</button>
+          <p id="ai-download" class="control-hint" hidden>Look for more signs with AI on this device. The first download is about 335 MB for the model, plus other files.</p>
         </div>
       </div>
     </header>
@@ -36,31 +37,30 @@
 
       <div class="workbench" id="workbench">
         <section class="panel message-panel" aria-labelledby="message-title">
-          <div class="panel-heading">
-            <h2 id="message-title">Message</h2>
-            <span id="example-label" class="fiction-label" hidden>Fictional example</span>
-          </div>
+          <h2 id="message-title">Message</h2>
           <form id="message-form" autocomplete="off">
             <p id="message-hint" class="intro">Paste a message or start with the example.</p>
-            <button id="example" type="button" class="button button-primary">
+            <button id="example" type="button" class="button button-primary" aria-describedby="example-hint">
               Try a fictional example <span aria-hidden="true">→</span>
             </button>
+            <p id="example-hint" class="control-hint">Shows a made-up message and 4 signs.</p>
+            <p id="example-label" class="fiction-label" hidden>Fictional example</p>
             <label for="message" class="sr-only">Message text</label>
-            <textarea id="message" name="message" aria-describedby="message-hint" rows="5" maxlength="1800" placeholder="Paste or type the message here…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
+            <textarea id="message" name="message" aria-describedby="message-hint message-privacy" rows="5" maxlength="1800" placeholder="Paste or type the message here…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
+            <p id="message-privacy" class="control-hint">Your message stays on this device. Closing this page clears the message and results.</p>
             <div class="message-actions">
-              <button id="review" type="submit" class="button" disabled>Check message</button>
+              <button id="review" type="submit" class="button" aria-describedby="mode-hint" disabled>Check message</button>
               <button id="clear" type="button" class="button button-text" disabled>Clear message</button>
             </div>
+            <p class="control-hint" id="mode-hint">You can check your own message now. Sample mode looks for common phrases.</p>
           </form>
-          <p class="mode-hint" id="mode-hint">Try a fictional example or check your own message with phrase rules.</p>
         </section>
 
-        <section class="panel findings-panel" aria-labelledby="findings-title">
-          <div class="panel-heading">
-            <h2 id="findings-title" tabindex="-1">Signs to look at</h2>
-            <span id="sign-count" class="sign-count" hidden></span>
-          </div>
-          <p id="findings-intro" class="intro">After a check, look here for words that may put pressure on you.</p>
+        <section id="findings-panel" class="panel findings-panel" aria-labelledby="findings-title">
+          <h2 id="findings-title" aria-describedby="findings-intro" tabindex="-1">Signs to look at</h2>
+          <p id="findings-intro" class="intro"><span id="findings-summary">After a check, look here for words that may put pressure on you.</span>
+            <a id="family-link" href="#family-title" hidden>See family note</a>
+          </p>
           <div id="findings" class="finding-grid"></div>
           <p class="verdict"><span class="info-icon" aria-hidden="true">i</span><span id="verdict"></span></p>
         </section>
@@ -68,16 +68,18 @@
         <section id="family" class="panel family-panel" aria-labelledby="family-title" hidden>
           <div class="family-top">
             <div>
-              <h2 id="family-title">A note for your family</h2>
+              <h2 id="family-title" tabindex="-1">A note for your family</h2>
               <p id="note-origin" class="intro"></p>
             </div>
-            <button id="copy" type="button" class="button button-primary">Copy annotated note</button>
+            <div id="copy-controls">
+              <button id="copy" type="button" class="button button-primary" aria-describedby="copy-hint">Copy annotated note</button>
+              <p id="copy-hint" class="control-hint">Copies the preview to your clipboard only. The app keeps no saved copy.</p>
+            </div>
           </div>
-          <p id="family-note" class="note-text"></p>
-          <details id="card-details">
-            <summary>Preview the text you’ll copy</summary>
-            <textarea readonly rows="8" id="share-text" aria-label="Annotated note to copy" spellcheck="false"></textarea>
-          </details>
+          <div id="card-preview">
+            <label class="preview-label" for="share-text">Text to copy</label>
+            <textarea readonly rows="12" id="share-text" spellcheck="false"></textarea>
+          </div>
           <p id="copy-status" class="status" role="status"></p>
         </section>
       </div>
