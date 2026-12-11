@@ -92,9 +92,9 @@ export function makeFamilyNote(signals) {
   return `Could you take a look at this message with me? ${details}. I’d like a second opinion before I do anything.`;
 }
 
-/** @param {Review} review @param {boolean} fictional */
-export function formatCard({ familyNote, signals }, fictional) {
-  const title = fictional ? 'Gran’s Inbox | Sample message' : 'Gran’s Inbox | A second look';
+/** @param {Review} review @param {boolean} isSample */
+export function formatCard({ familyNote, signals }, isSample) {
+  const title = isSample ? 'Gran’s Inbox | Sample message' : 'Gran’s Inbox | A second look';
   const annotations = signals.map(({ kind, quote }) => {
     const label = SIGNALS.find((item) => item.kind === kind)?.label ?? kind;
     return `• ${label} — “${quote}”`;

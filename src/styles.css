@@ -1,13 +1,13 @@
 :root {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color: #231e28;
-  background: #f8f5f0;
+  background: #f6f7f9;
   font-synthesis: none;
   --ink: #231e28;
   --muted: #625a66;
   --plum: #43334e;
   --plum-hover: #34253e;
-  --paper: #fffdfa;
+  --paper: #ffffff;
   --line: #ddd4da;
   --focus: #383280;
   --serif: Georgia, "Times New Roman", serif;
@@ -120,8 +120,8 @@ button { -webkit-tap-highlight-color: transparent; }
   align-items: center;
   margin-top: 24px;
   padding: 28px 46px;
-  background: #f1e5dc;
-  border: 1px solid #e5d5cb;
+  background: #f1ebf5;
+  border: 1px solid #ded2e5;
   border-radius: 23px;
   overflow: hidden;
 }
@@ -283,7 +283,7 @@ textarea::placeholder { color: #706571; opacity: 1; }
   border-radius: 8px;
   padding: 10px 11px;
   margin-top: 12px;
-  background: #f5f0ed;
+  background: #eef0f3;
   font-size: 15px;
   line-height: 1.42;
 }

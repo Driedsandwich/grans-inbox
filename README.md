@@ -1,6 +1,6 @@
 # Gran’s Inbox
 
-**Safety & Accessibility · I052**
+**Safety & Accessibility**
 
 Gran’s Inbox helps older women take a second look at a message that pressures them to send money. In this example, a 68-year-old woman is asked to pay that evening and keep it quiet. She worries about bothering her daughter and has been deleting the messages. Gran’s Inbox gives her specific words to point to and a plain-English note she can share with someone she trusts.
 

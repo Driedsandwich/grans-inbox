@@ -39,7 +39,7 @@ const copyStatus = element('copy-status');
 const announcement = element('announcement');
 
 const symbols = { hurry: '◷', secrecy: '◇', money: '$', avoid_check: '↺' };
-const fictional = sampleResult as { familyNote: string } | null;
+const isSample = sampleResult as { familyNote: string } | null;
 
 let reviewer: LocalReviewer | null = null;
 let sampleIsActive = false;
@@ -160,8 +160,8 @@ example.addEventListener('click', () => {
   sampleIsActive = true;
   input.value = EXAMPLE;
   const result = reviewMessage(EXAMPLE);
-  result.familyNote = fictional?.familyNote ?? '';
-  showResult(result, 'sample', Boolean(fictional));
+  result.familyNote = isSample?.familyNote ?? '';
+  showResult(result, 'sample', Boolean(isSample));
   announcement.textContent = '';
   findingsTitle.focus({ preventScroll: true });
   findingsPanel.scrollIntoView({
