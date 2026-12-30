@@ -6,7 +6,7 @@ Gran’s Inbox helps older women take a second look at a message that pressures 
 
 ## Try it in 30 seconds
 
-1. Press **Try an example** to fill in a clearly labeled sample message and see four signs. To try your own message right away, paste it in and press **Check message**. Sample mode checks for common phrases and needs no model download.
+1. Open [Gran’s Inbox](https://driedsandwich.github.io/grans-inbox/) and press **Try an example** to fill in a clearly labeled sample message and see four signs. To try your own message right away, paste it in and press **Check message**. Sample mode checks for common phrases and needs no model download.
 2. The page moves to **Signs to look at**, where the summary tells you how many signs were found. Read the quotes in the cards, then use **See family note** to see what you can share.
 3. **Text to copy** shows the complete title, note, marked quotes, and reminder. **Copy annotated note** puts that exact text on your clipboard. You decide where to paste it.
 
@@ -42,7 +42,7 @@ npm run preview
 
 `npm run build` type-checks the TypeScript (`tsc --noEmit`) before Vite builds the site. The Playwright suite also checks a small touch-screen viewport.
 
-Use Node.js 24 LTS. The ready-to-serve files are under `dist/`. Relative asset paths let the same build run at a site root or at a GitHub Pages repository path such as `/<repo>/`. When the repository is ready, set **Settings → Pages → Source → GitHub Actions**, then manually run **Deploy Gran’s Inbox** in the Actions tab. The workflow builds and publishes only `dist/`. The Pages job reports the URL. [GitHub Pages workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
+Use Node.js 24 LTS. `npm run build` creates the files to serve in `dist/`. Relative asset paths let the same build run at a site root or at a GitHub Pages repository path such as `/<repo>/`. To publish your own copy, set **Settings → Pages → Source → GitHub Actions**, then manually run **Deploy Gran’s Inbox** in the Actions tab. The workflow builds and publishes only `dist/`. The Pages job reports the URL. [GitHub Pages workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
 
 ## Local tools for agents
 
@@ -74,7 +74,7 @@ We used OpenAI Codex to help plan, implement, test, and document the app, and it
 | TypeScript 7, Playwright | Apache 2.0 |
 | llama.cpp (optional CPU sample generator) | MIT |
 
-See the project [LICENSE](LICENSE), bundled [browser notices](dist/THIRD_PARTY_NOTICES.txt), and the [Qwen model license](https://huggingface.co/Qwen/Qwen3-0.6B/blob/main/LICENSE).
+See the project [LICENSE](LICENSE), the browser notices that `npm run build` writes to `dist/THIRD_PARTY_NOTICES.txt`, and the [Qwen model license](https://huggingface.co/Qwen/Qwen3-0.6B/blob/main/LICENSE).
 
 ## Submission description
 
