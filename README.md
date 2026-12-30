@@ -75,9 +75,3 @@ We used OpenAI Codex to help plan, implement, test, and document the app, and it
 | llama.cpp (optional CPU sample generator) | MIT |
 
 See the project [LICENSE](LICENSE), the browser notices that `npm run build` writes to `dist/THIRD_PARTY_NOTICES.txt`, and the [Qwen model license](https://huggingface.co/Qwen/Qwen3-0.6B/blob/main/LICENSE).
-
-## Submission description
-
-**Category** — Safety & Accessibility
-
-Gran’s Inbox is a free on-device reading aid for older women and their families. Paste an English message and it points to words that hurry you, ask for secrecy or money, or discourage you from checking who sent it. Copy the quotes and a short note to ask someone you trust for another pair of eyes before sending money. Phrase rules and optional browser AI run on the device. Try the original example in one click with any supported browser. A match is a reason to look closer and cannot tell you whether a message is a scam.
