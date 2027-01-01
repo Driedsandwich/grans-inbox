@@ -131,6 +131,12 @@ function invalidateReview() {
   if (inProgress) reviewer?.interrupt();
 }
 
+function reportIncompleteCheck() {
+  const notice = 'Local AI couldn’t look for more signs. Only common phrases were checked.';
+  findingsSummary.append(` ${notice}`);
+  announcement.textContent = notice;
+}
+
 input.addEventListener('input', () => {
   invalidateReview();
   sampleIsActive = false;
@@ -153,7 +159,10 @@ clearButton.addEventListener('click', () => clearMessage(true));
 
 // Browsers can restore form state when returning to a page.
 window.addEventListener('pagehide', () => clearMessage(false));
-window.addEventListener('pageshow', () => clearMessage(false));
+window.addEventListener('pageshow', (event) => {
+  // On first load the reader may already have checked a message while images loaded.
+  if (event.persisted) clearMessage(false);
+});
 
 example.addEventListener('click', () => {
   invalidateReview();
@@ -183,11 +192,9 @@ form.addEventListener('submit', async (event) => {
 
   const current = ++revision;
   inProgress = true;
+  resetResult();
   findingsSummary.textContent = 'Looking for signs on this device…';
-  findingsIntro.classList.remove('result-summary');
-  familyLink.hidden = true;
   announcement.textContent = 'Checking the message with local AI.';
-  setActionState();
   try {
     const response = await reviewer.review(message, result.signals, () => current === revision);
     if (!response || current !== revision) return;
@@ -195,14 +202,15 @@ form.addEventListener('submit', async (event) => {
       signals: response.signals,
       familyNote: response.note ?? makeFamilyNote(response.signals),
     }, response.note ? 'ai' : 'rules-fallback');
-    announcement.textContent = 'Message check complete.';
+    if (response.extractionFailed) reportIncompleteCheck();
+    else announcement.textContent = 'Message check complete.';
     if (document.activeElement === document.body || document.activeElement === reviewButton) {
       findingsTitle.focus();
     }
   } catch {
     if (current !== revision) return;
     showResult(result, 'rules-fallback');
-    announcement.textContent = 'Local AI was unavailable. Phrase-rule check complete.';
+    reportIncompleteCheck();
   } finally {
     inProgress = false;
     setActionState();

@@ -147,3 +147,28 @@ test('the built subpath publishes agent discovery documents', async ({ request }
   expect(agent.ok()).toBe(true);
   expect((await agent.json()).transports.mcp.type).toBe('stdio');
 });
+
+test('finishing the first page load keeps a message already checked, but reloading clears it', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  let releaseImage!: () => void;
+  const waiting = new Promise<void>((resolve) => { releaseImage = resolve; });
+  await page.route('**/*.webp', async (route) => {
+    await waiting;
+    await route.continue();
+  });
+  await page.goto('./', { waitUntil: 'domcontentloaded' });
+  const input = page.getByRole('textbox', { name: 'Message text', exact: true });
+  const message = 'Please send $37 for the rehearsal today.';
+  await input.fill(message);
+  await page.getByRole('button', { name: 'Check message' }).click();
+  const preview = page.getByRole('textbox', { name: 'Text to copy' });
+  await expect(preview).toHaveValue(/send \$37/);
+  releaseImage();
+  await page.waitForLoadState('load');
+  await expect(input).toHaveValue(message);
+  await expect(preview).toHaveValue(/send \$37/);
+
+  await page.reload();
+  await expect(input).toBeEmpty();
+  await expect(preview).toBeHidden();
+});
